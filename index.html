@@ -10,18 +10,19 @@
   <meta property="og:type" content="website" />
   <meta name="theme-color" content="#0b0f19" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0f19'/%3E%3Cpath d='M34 8 14 36h14l-2 20 22-30H34z' fill='%2338bdf8'/%3E%3C/svg%3E" type="image/svg+xml" />
-  <script type="module" crossorigin src="./assets/index-DfxWdaU0.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CqsJK7KR.css">
+  <script type="module" crossorigin src="./assets/index-SPXeby3D.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CIiL_0vN.css">
 </head>
 <body>
   <div id="app">
     <header class="topbar">
-      <div class="brand">
+      <div id="brand" class="brand" role="link" tabindex="0" title="Main Menu">
         <h1>TECH<span>CHASE</span></h1>
-        <span id="app-version" class="app-version">v0.3.3</span>
+        <span id="app-version" class="app-version">v0.4.0</span>
       </div>
       <div class="mode-tabs" role="tablist" aria-label="Trainer mode">
-        <button id="mode-techchase" class="mode-tab active" role="tab" aria-selected="true" type="button">Tech Chase</button>
+        <button id="mode-menu" class="mode-tab active" role="tab" aria-selected="true" type="button">Menu</button>
+        <button id="mode-techchase" class="mode-tab" role="tab" aria-selected="false" type="button">Tech Chase</button>
         <button id="mode-reaction" class="mode-tab" role="tab" aria-selected="false" type="button">Reaction Test</button>
       </div>
       <div class="topbar-actions">
@@ -30,11 +31,13 @@
       </div>
     </header>
 
-    <main class="workspace" id="techchase-workspace">
+    <section id="main-menu" class="main-menu"></section>
+
+    <main class="workspace" id="techchase-workspace" hidden>
       <div class="play-col">
         <section class="stage-wrap">
           <div id="stage" class="stage" aria-label="Tech chase video stage">
-            <img id="stage-empty-backdrop" class="stage-empty-backdrop" src="./stage-empty.png" alt="" aria-hidden="true" />
+            <img id="stage-empty-backdrop" class="stage-empty-backdrop" src="./stages/FOX_empty.png" alt="" aria-hidden="true" />
             <div id="video-host" class="video-host"></div>
             <div id="frame-counter" class="frame-counter" aria-label="Current frame">F--</div>
             <div id="stage-badge" class="stage-badge" aria-live="polite"></div>
@@ -75,7 +78,7 @@
       </aside>
     </main>
 
-    <section class="settings" id="techchase-settings">
+    <section class="settings" id="techchase-settings" hidden>
       <label>Character
         <select id="character-select"></select>
       </label>
@@ -106,7 +109,7 @@
       <p id="window-info" class="window-info">Windows: In Place / Miss 26f (433ms) · Roll L/R 40f (667ms)</p>
     </section>
 
-    <footer class="keys" id="techchase-keys">A/← left · D/→ right · W/↑/Space in place · S/↓ miss · Enter/R start · Swipe or gamepad also work</footer>
+    <footer class="keys" id="techchase-keys" hidden>A/← left · D/→ right · W/↑/Space in place · S/↓ miss · Enter/R start · Swipe or gamepad also work</footer>
 
     <section id="reaction-view" class="reaction-view" hidden></section>
   </div>
