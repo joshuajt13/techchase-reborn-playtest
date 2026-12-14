@@ -10,15 +10,15 @@
   <meta property="og:type" content="website" />
   <meta name="theme-color" content="#0b0f19" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0f19'/%3E%3Cpath d='M34 8 14 36h14l-2 20 22-30H34z' fill='%2338bdf8'/%3E%3C/svg%3E" type="image/svg+xml" />
-  <script type="module" crossorigin src="./assets/index-BukHsIqr.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DTMkmuh5.css">
+  <script type="module" crossorigin src="./assets/index-dWQp5GH7.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-C2ooJPvg.css">
 </head>
 <body>
   <div id="app">
     <header class="topbar">
       <div id="brand" class="brand" role="link" tabindex="0" title="Main Menu">
         <h1>TECH<span>CHASE</span></h1>
-        <span id="app-version" class="app-version">v0.4.3</span>
+        <span id="app-version" class="app-version">v0.5.0</span>
       </div>
       <div class="mode-tabs" role="tablist" aria-label="Trainer mode">
         <button id="mode-menu" class="mode-tab active" role="tab" aria-selected="true" type="button">Menu</button>
@@ -34,7 +34,77 @@
     <section id="main-menu" class="main-menu"></section>
 
     <main class="workspace" id="techchase-workspace" hidden>
-      <div class="play-col">
+      <div class="mobile-drawer" id="mobile-drawer" role="dialog" aria-label="Stats and settings">
+        <header class="drawer-header">
+          <strong>Settings &amp; Stats</strong>
+          <button id="mobile-drawer-close" class="drawer-close" type="button" aria-label="Close stats and settings">✕</button>
+        </header>
+
+        <aside class="left-panel" aria-label="Controls and settings">
+          <section class="panel-card legend">
+            <h2 class="panel-title">Controls</h2>
+            <div class="keys" id="techchase-keys" hidden>
+              <div><kbd>Enter / Space</kbd><span>Start</span></div>
+              <div><kbd>Up / W</kbd><span>In Place</span></div>
+              <div><kbd>Down / S</kbd><span>Miss</span></div>
+              <div><kbd>Left / A</kbd><span>Left</span></div>
+              <div><kbd>Right / D</kbd><span>Right</span></div>
+              <p class="keys-note">Swipe or gamepad also work</p>
+            </div>
+          </section>
+
+          <section class="settings panel-card" id="techchase-settings" hidden>
+            <h2 class="panel-title">Settings</h2>
+            <label>Character
+              <select id="character-select"></select>
+            </label>
+            <label>Target Frame: <b id="target-value">18f (300ms)</b>
+              <input id="target-range" type="range" min="1" max="25" step="1" value="18" />
+            </label>
+            <label class="setting"><span>Stocks</span><input id="stocks-input" type="number" min="1" max="99" step="1" value="4" /></label>
+            <label class="setting">
+              <span>Playback Speed</span>
+              <select id="speed-select" aria-label="Playback speed">
+                <option value="1/4">1/4x</option>
+                <option value="1/3">1/3x</option>
+                <option value="1/2">1/2x</option>
+                <option value="2/3">2/3x</option>
+                <option value="5/6">5/6x</option>
+                <option value="1x" selected>1x (Normal)</option>
+                <option value="2x">2x</option>
+              </select>
+            </label>
+            <label class="check">
+              <input id="separate-toggle" type="checkbox" checked />
+              Separate Missed Tech vs Tech-in-Place
+            </label>
+            <label class="check toggle-label">
+              <input id="hide-first-three" type="checkbox" title="Hide fighter for the first 3 frames after landing (Frames 1–3)" />
+              Hide F1–F3
+            </label>
+            <p id="window-info" class="window-info">Targets: In Place 18f (300ms) · Miss 19f (317ms) · Rolls 21f (350ms) · Windows: 26f (433ms) / 40f (667ms)</p>
+          </section>
+        </aside>
+
+        <aside class="side-col right-panel" aria-label="Live feedback and stats">
+          <section class="readout" aria-live="polite">
+            <div id="result-text" class="result idle">Press Start</div>
+            <div id="phase-hint" class="hint">Enter / R to start</div>
+          </section>
+
+          <section class="stats" id="stats">
+            <div class="stat"><span>Score</span><b id="stat-score">0 (best 0)</b></div>
+            <div class="stat"><label>Stocks</label><b id="stat-stocks">–</b></div>
+            <div class="stat"><label>Streak (Best)</label><b id="stat-streak">0 (0)</b></div>
+            <div class="stat"><label>Accuracy</label><b id="stat-accuracy">–</b></div>
+            <div class="stat"><label>Avg Frames</label><b id="stat-avg">–</b></div>
+            <div class="stat"><label>Best Frames</label><b id="stat-best">–</b></div>
+            <div class="stat history"><label>Recent</label><div id="stat-history" class="chips"></div></div>
+          </section>
+        </aside>
+      </div>
+
+      <div class="arcade-col play-col">
         <section class="stage-wrap">
           <div id="stage" class="stage" aria-label="Tech chase video stage">
             <img id="stage-empty-backdrop" class="stage-empty-backdrop" src="./stages/FOX_empty.png" alt="" aria-hidden="true" />
@@ -43,6 +113,10 @@
             <div id="stage-stocks" class="stage-stocks" aria-label="Stocks remaining">STOCKS ●●●● (4/4)</div>
             <div id="stage-badge" class="stage-badge" aria-live="polite"></div>
             <div id="stage-score" class="stage-score" aria-label="Score">SCORE 0</div>
+            <div id="stage-ready-banner" class="stage-ready-banner" role="button" tabindex="0" aria-label="Ready to fight. Tap or press Enter to start">
+              <span class="ready-title">READY TO FIGHT</span>
+              <span class="ready-sub">Tap or Press Enter to Start</span>
+            </div>
             <div id="frame-bar-wrap" class="frame-bar-wrap" hidden>
               <div id="frame-bar" class="frame-bar">
                 <div id="frame-bar-target" class="frame-bar-target"></div>
@@ -53,64 +127,23 @@
           </div>
         </section>
 
+        <div class="arcade-bar" aria-label="Scoreboard">
+          <span id="arcade-stocks" class="arcade-item">Stock: ●●●●</span>
+          <span id="arcade-score" class="arcade-item">Score: 0</span>
+          <span id="arcade-best" class="arcade-item">High Score: 0</span>
+          <button id="mobile-drawer-btn" class="drawer-btn" type="button" aria-label="Stats and settings" aria-controls="mobile-drawer">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+          </button>
+        </div>
+
         <section class="pad" aria-label="On-screen controls">
           <button type="button" data-tech="inPlace" class="up">▲ In Place</button>
           <button type="button" data-tech="left" class="lt">◀ Left</button>
-          <button type="button" data-tech="miss" class="dn">▼ Miss</button>
           <button type="button" data-tech="right" class="rt">Right ▶</button>
+          <button type="button" data-tech="miss" class="dn">▼ Miss</button>
         </section>
       </div>
-
-      <aside class="side-col" aria-label="Live feedback and stats">
-        <section class="readout" aria-live="polite">
-          <div id="result-text" class="result idle">Press Start</div>
-          <div id="phase-hint" class="hint">Enter / R to start</div>
-        </section>
-
-        <section class="stats" id="stats">
-          <div class="stat"><span>Score</span><b id="stat-score">0 (best 0)</b></div>
-          <div class="stat"><label>Stocks</label><b id="stat-stocks">–</b></div>
-          <div class="stat"><label>Streak (Best)</label><b id="stat-streak">0 (0)</b></div>
-          <div class="stat"><label>Accuracy</label><b id="stat-accuracy">–</b></div>
-          <div class="stat"><label>Avg Frames</label><b id="stat-avg">–</b></div>
-          <div class="stat"><label>Best Frames</label><b id="stat-best">–</b></div>
-          <div class="stat history"><label>Recent</label><div id="stat-history" class="chips"></div></div>
-        </section>
-      </aside>
     </main>
-
-    <section class="settings" id="techchase-settings" hidden>
-      <label>Character
-        <select id="character-select"></select>
-      </label>
-      <label>Target Frame: <b id="target-value">18f (300ms)</b>
-        <input id="target-range" type="range" min="1" max="25" step="1" value="18" />
-      </label>
-      <label class="setting"><span>Stocks</span><input id="stocks-input" type="number" min="1" max="99" step="1" value="4" /></label>
-      <label class="setting">
-        <span>Playback Speed</span>
-        <select id="speed-select" aria-label="Playback speed">
-          <option value="1/4">1/4x</option>
-          <option value="1/3">1/3x</option>
-          <option value="1/2">1/2x</option>
-          <option value="2/3">2/3x</option>
-          <option value="5/6">5/6x</option>
-          <option value="1x" selected>1x (Normal)</option>
-          <option value="2x">2x</option>
-        </select>
-      </label>
-      <label class="check">
-        <input id="separate-toggle" type="checkbox" checked />
-        Separate Missed Tech vs Tech-in-Place
-      </label>
-      <label class="check toggle-label">
-        <input id="hide-first-three" type="checkbox" title="Hide fighter for the first 3 frames after landing (Frames 1–3)" />
-        Hide F1–F3
-      </label>
-      <p id="window-info" class="window-info">Targets: In Place 18f (300ms) · Miss 19f (317ms) · Rolls 21f (350ms) · Windows: 26f (433ms) / 40f (667ms)</p>
-    </section>
-
-    <footer class="keys" id="techchase-keys" hidden>A/← left · D/→ right · W/↑/Space in place · S/↓ miss · Enter/R start · Swipe or gamepad also work</footer>
 
     <section id="reaction-view" class="reaction-view" hidden></section>
   </div>
