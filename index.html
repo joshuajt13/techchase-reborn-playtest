@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>TechChase — Tech Reaction Trainer</title>
+  <meta name="description" content="Test your tech-chase reactions against 60 fps clips. Pick a fighter, react to the landing, and chase your best streak." />
+  <meta property="og:title" content="TechChase — Tech Reaction Trainer" />
+  <meta property="og:description" content="Test your tech-chase reactions against 60 fps clips. Pick a fighter, react to the landing, and chase your best streak." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0b0f19" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0f19'/%3E%3Cpath d='M34 8 14 36h14l-2 20 22-30H34z' fill='%2338bdf8'/%3E%3C/svg%3E" type="image/svg+xml" />
+  <script type="module" crossorigin src="./assets/index-BACVz7IX.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DB8W6ogC.css">
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <h1>TECH<span>CHASE</span></h1>
+      <div class="topbar-actions">
+        <button id="mute-btn" type="button" aria-pressed="false">Mute</button>
+        <button id="start-btn" class="primary" type="button">Start</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <div class="play-col">
+        <section class="stage-wrap">
+          <div id="stage" class="stage" aria-label="Tech chase video stage">
+            <div id="video-host" class="video-host"></div>
+            <div id="stage-badge" class="stage-badge" aria-live="polite"></div>
+            <div id="frame-bar-wrap" class="frame-bar-wrap" hidden>
+              <div id="frame-bar" class="frame-bar">
+                <div id="frame-bar-target" class="frame-bar-target"></div>
+                <div id="frame-bar-marker" class="frame-bar-marker"></div>
+              </div>
+              <div id="frame-bar-caption" class="frame-bar-caption"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="pad" aria-label="On-screen controls">
+          <button type="button" data-tech="inPlace" class="up">▲ In Place</button>
+          <button type="button" data-tech="left" class="lt">◀ Left</button>
+          <button type="button" data-tech="miss" class="dn">▼ Miss</button>
+          <button type="button" data-tech="right" class="rt">Right ▶</button>
+        </section>
+      </div>
+
+      <aside class="side-col" aria-label="Live feedback and stats">
+        <section class="readout" aria-live="polite">
+          <div id="result-text" class="result idle">Press Start</div>
+          <div id="phase-hint" class="hint">Enter / R to start</div>
+        </section>
+
+        <section class="stats" id="stats">
+          <div class="stat"><label>Stocks</label><b id="stat-stocks">–</b></div>
+          <div class="stat"><label>Streak (Best)</label><b id="stat-streak">0 (0)</b></div>
+          <div class="stat"><label>Accuracy</label><b id="stat-accuracy">–</b></div>
+          <div class="stat"><label>Avg Frames</label><b id="stat-avg">–</b></div>
+          <div class="stat"><label>Best Frames</label><b id="stat-best">–</b></div>
+          <div class="stat history"><label>Recent</label><div id="stat-history" class="chips"></div></div>
+        </section>
+      </aside>
+    </main>
+
+    <section class="settings">
+      <label>Character
+        <select id="character-select"></select>
+      </label>
+      <label>Target Frame: <b id="target-value">18f (300ms)</b>
+        <input id="target-range" type="range" min="1" max="25" step="1" value="18" />
+      </label>
+      <label class="setting"><span>Stocks</span><input id="stocks-input" type="number" min="1" max="99" step="1" value="4" /></label>
+      <label class="check">
+        <input id="separate-toggle" type="checkbox" />
+        Separate Missed Tech vs Tech-in-Place
+      </label>
+      <p id="window-info" class="window-info">Windows: In Place / Miss 26f (433ms) · Roll L/R 40f (667ms)</p>
+    </section>
+
+    <footer class="keys">A/← left · D/→ right · W/↑/Space in place · S/↓ miss · Enter/R start · Swipe or gamepad also work</footer>
+  </div>
+
+  <div id="game-over-overlay" class="game-over-overlay" hidden>
+    <div class="game-over-card" role="dialog" aria-modal="true" aria-label="Game over stats">
+      <header class="game-over-header">
+        <div class="game-over-head-text">
+          <h2 class="game-over-title">Game Over</h2>
+          <p id="game-over-summary" class="game-over-summary"></p>
+        </div>
+        <button id="restart-btn" class="btn btn-primary" type="button">Play Again</button>
+      </header>
+      <div id="game-over-breakdown" class="go-section"></div>
+      <div id="game-over-failures" class="go-section"></div>
+      <div id="game-over-options" class="go-section"></div>
+      <div id="game-over-rounds" class="go-section"></div>
+    </div>
+  </div>
+</body>
+</html>
